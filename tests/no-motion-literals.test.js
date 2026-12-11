@@ -29,6 +29,8 @@ tester.run('no-motion-literals', rule, {
     "setTimeout(fn, 300);",
     "const msg = 'Reintenta en 2s';",
     "dayjs.duration(n, 'minutes');",
+    "dayjs.duration(5, 'minutes');",
+    "obj.delay(100);",
   ],
   invalid: [
     // Strings.
