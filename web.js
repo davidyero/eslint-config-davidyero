@@ -16,7 +16,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import motion from './motion.js';
-import { ignores, noBarrels, tsRules } from './shared.js';
+import { barrelSelector, ignores, noBarrels, tsRules } from './shared.js';
 
 // Etiquetas de texto que deben ser <SuperTypography>.
 const RAW_TEXT_TAGS = ['p', 'span', 'label', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'small', 'strong', 'em'];
@@ -65,14 +65,15 @@ export default function davidyero({ strict = false, extraIgnores = [] } = {}) {
         'i18next/no-literal-string': [level, { mode: 'jsx-text-only' }],
       },
     },
+    // Barrels también en los index de carpetas de tema (los bloques siguientes lo añaden al resto).
+    noBarrels,
     // `no-restricted-syntax` no se acumula entre bloques (el último gana), así que
     // cada grupo de archivos recibe en un solo bloque todas las prohibiciones que
     // le tocan.
-    { files: ['**/*.tsx'], ignores: [...SUPER.map((s) => `${s}/**`), ...SUPER_FILES, ...THEME_FILES], rules: { 'no-restricted-syntax': [level, ...rawText, ...colors] } },
-    { files: [...SUPER.map((s) => `${s}/*.tsx`), ...SUPER_FILES], ignores: THEME_FILES, rules: { 'no-restricted-syntax': [level, ...colors] } },
-    { files: ['**/*.ts'], ignores: THEME_FILES, rules: { 'no-restricted-syntax': [level, ...colors] } },
+    { files: ['**/*.tsx'], ignores: [...SUPER.map((s) => `${s}/**`), ...SUPER_FILES, ...THEME_FILES], rules: { 'no-restricted-syntax': [level, ...rawText, ...colors, barrelSelector] } },
+    { files: [...SUPER.map((s) => `${s}/*.tsx`), ...SUPER_FILES], ignores: THEME_FILES, rules: { 'no-restricted-syntax': [level, ...colors, barrelSelector] } },
+    { files: ['**/*.ts'], ignores: THEME_FILES, rules: { 'no-restricted-syntax': [level, ...colors, barrelSelector] } },
     // UX 14: milisegundos y curvas solo en motion.ts. Siempre aviso, también en strict.
     ...motion({ files: ['**/*.{ts,tsx}'] }),
-    noBarrels,
   );
 }

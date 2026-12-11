@@ -1,13 +1,7 @@
-// Regla 14 de UX (movimiento por tokens): nada de milisegundos ni curvas escritos a
-// mano fuera de `motion.ts`. Marca:
-//   · strings y template literals con `\d+ms`, `cubic-bezier(` o segundos de animación
-//     ('1.1s ease-in-out', '0.3s')
-//     ('200ms', `transform ${x} 150ms`, { transition: 'opacity 0.2ms' }, style={{…}});
-//   · en React Native, donde las duraciones son números: `Easing.bezier(…)` y una
-//     duración o retardo numérico en `withTiming`, `withDelay`, `Animated.timing`,
-//     `LayoutAnimation` o en las animaciones de layout de Reanimated
-//     (`FadeIn.duration(300)`, `.delay(80)`).
-// El archivo de tokens (`motion.ts`) queda fuera desde la configuración.
+// Regla 14 de UX (movimiento por tokens): nada de ms, cubic-bezier ni segundos de
+// animación escritos a mano en strings; en React Native, tampoco duraciones numéricas
+// (withTiming, Animated.timing, FadeIn.duration(300)…). `motion.ts` queda fuera desde
+// la configuración.
 
 const MS = /(?<![\w.$])\d*\.?\d+ms\b/;
 const BEZIER = /cubic-bezier\(/;
@@ -23,6 +17,20 @@ const TIMING_CALLS = new Set(['withTiming', 'timing', 'decay', 'configureNext', 
 const TIMING_KEYS = new Set(['duration', 'delay']);
 // Métodos encadenados de Reanimated: FadeIn.duration(300).delay(80).
 const CHAIN_METHODS = new Set(['duration', 'delay']);
+
+// Animaciones de layout de Reanimated (FadeIn, SlideInLeft, LinearTransition…).
+const REANIMATED_ROOT = /^(Fade|Slide|Zoom|Bounce|Flip|Stretch|Lightspeed|Pinwheel|Rotate|Roll|Layout|LinearTransition|SequencedTransition|FadingTransition|JumpingTransition|CurvedTransition|EntryExitTransition)/;
+
+// Sigue la cadena `FadeIn.duration(1).delay(2)` hasta su objeto raíz.
+const isReanimatedChain = (node) => {
+  let cur = node;
+  while (cur) {
+    if (cur.type === 'CallExpression') cur = cur.callee;
+    else if (cur.type === 'MemberExpression') cur = cur.object;
+    else break;
+  }
+  return cur?.type === 'Identifier' && REANIMATED_ROOT.test(cur.name);
+};
 
 const calleeName = (callee) => {
   if (callee.type === 'Identifier') return callee.name;
@@ -109,7 +117,7 @@ export default {
           args.forEach(checkOptions);
           return;
         }
-        if (CHAIN_METHODS.has(name) && callee.type === 'MemberExpression' && isNumber(args[0])) {
+        if (CHAIN_METHODS.has(name) && callee.type === 'MemberExpression' && isNumber(args[0]) && isReanimatedChain(callee.object)) {
           context.report({ node: args[0], messageId: 'rnDuration', data: { key: name } });
         }
       },
