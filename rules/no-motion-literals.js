@@ -19,13 +19,14 @@ const TIMING_KEYS = new Set(['duration', 'delay']);
 const CHAIN_METHODS = new Set(['duration', 'delay']);
 
 // Animaciones de layout de Reanimated (FadeIn, SlideInLeft, LinearTransition…).
-const REANIMATED_ROOT = /^(Fade|Slide|Zoom|Bounce|Flip|Stretch|Lightspeed|Pinwheel|Rotate|Roll|Layout|LinearTransition|SequencedTransition|FadingTransition|JumpingTransition|CurvedTransition|EntryExitTransition)/;
+const REANIMATED_ROOT = /^(Fade|Slide|Zoom|Bounce|Flip|Stretch|LightSpeed|Keyframe|Pinwheel|Rotate|Roll|Layout|LinearTransition|SequencedTransition|FadingTransition|JumpingTransition|CurvedTransition|EntryExitTransition)/;
 
 // Sigue la cadena `FadeIn.duration(1).delay(2)` hasta su objeto raíz.
 const isReanimatedChain = (node) => {
   let cur = node;
   while (cur) {
     if (cur.type === 'CallExpression') cur = cur.callee;
+    else if (cur.type === 'NewExpression') cur = cur.callee;
     else if (cur.type === 'MemberExpression') cur = cur.object;
     else break;
   }

@@ -1,6 +1,6 @@
 {
   "name": "eslint-config-davidyero",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "ESLint compartido del ecosistema super-davidyero: las reglas que una máquina puede vigilar.",
   "type": "module",
   "license": "MIT",

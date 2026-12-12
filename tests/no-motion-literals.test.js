@@ -58,6 +58,8 @@ tester.run('no-motion-literals', rule, {
     { code: "LayoutAnimation.configureNext({ duration: 200 });", errors: [{ messageId: 'rnDuration' }] },
     { code: "LayoutAnimation.create(200, 'easeInEaseOut', 'opacity');", errors: [{ messageId: 'rnDuration' }] },
     { code: "const C = () => <Animated.View entering={FadeIn.duration(150).delay(30)} />;", errors: [{ messageId: 'rnDuration' }, { messageId: 'rnDuration' }] },
+    { code: "LightSpeedInRight.duration(300);", errors: [{ messageId: 'rnDuration' }] },
+    { code: "new Keyframe(k).duration(300);", errors: [{ messageId: 'rnDuration' }] },
     { code: "const styles = StyleSheet.create({ box: { transitionDuration: '200ms' } });", errors: [{ messageId: 'ms' }] },
   ],
 });
