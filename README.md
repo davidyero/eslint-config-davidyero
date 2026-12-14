@@ -16,7 +16,7 @@ depender de que alguien (persona o IA) se acuerde.
 ## Uso
 
 ```bash
-npm i -D eslint@10 "eslint-config-davidyero@github:davidyero/eslint-config-davidyero#v0.4.0"   # desde v0.3.0 exige eslint 10 (con eslint 9, quédate en v0.2.0)
+npm i -D eslint@10 "eslint-config-davidyero@github:davidyero/eslint-config-davidyero#v0.4.4"   # desde v0.3.0 exige eslint 10 (con eslint 9, quédate en v0.2.0)
 ```
 
 ```js
