@@ -1,3 +1,5 @@
+import { plugin } from './motion.js';
+
 // Reglas comunes a web y node.
 export const tsRules = {
   // Regla dura 3: prohibido `any`.
@@ -10,16 +12,12 @@ export const tsRules = {
 };
 
 // Regla dura 4: sin barrels. Complementa a `check-barrels` (que mira el archivo entero).
-// `no-restricted-syntax` no se acumula entre bloques, así que el selector se exporta para
-// añadirlo a los demás bloques que lo usen.
-export const barrelSelector = {
-  selector: 'ExportAllDeclaration',
-  message: 'Sin barrels: importa directamente el archivo de origen.',
-};
-
+// Regla propia, siempre `error` y al final de la config, para que ningún bloque de
+// `no-restricted-syntax` (colores, texto crudo) le baje la severidad.
 export const noBarrels = {
   files: ['**/index.ts', '**/index.tsx'],
-  rules: { 'no-restricted-syntax': ['error', barrelSelector] },
+  plugins: { davidyero: plugin },
+  rules: { 'davidyero/no-barrels': 'error' },
 };
 
 export const ignores = ['dist', 'dev-dist', 'build', 'coverage', 'node_modules', 'public', '**/._*', '**/generated/**'];

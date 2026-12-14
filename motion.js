@@ -6,11 +6,12 @@
 //   export default [...tuConfig, ...motion()];
 //
 // Siempre en aviso: sirve para medir y migrar sin tumbar el CI.
+import noBarrels from './rules/no-barrels.js';
 import noMotionLiterals from './rules/no-motion-literals.js';
 
 export const plugin = {
   meta: { name: 'eslint-plugin-davidyero' },
-  rules: { 'no-motion-literals': noMotionLiterals },
+  rules: { 'no-motion-literals': noMotionLiterals, 'no-barrels': noBarrels },
 };
 
 // El único sitio donde se escriben milisegundos y curvas.
