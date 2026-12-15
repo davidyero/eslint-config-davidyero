@@ -6,7 +6,7 @@ depender de que alguien (persona o IA) se acuerde.
 | Regla del ecosistema | Cómo se vigila |
 |---|---|
 | 3 · Prohibido `any` | `@typescript-eslint/no-explicit-any` (error) |
-| 4 · Sin barrels | `no-restricted-syntax` en `index.ts(x)` + el binario `check-barrels` |
+| 4 · Sin barrels | `davidyero/no-barrels` en `index.ts(x)` (siempre error, también sin `strict`) + el binario `check-barrels` |
 | 2 · Todo texto por i18n | `i18next/no-literal-string` (solo texto JSX) |
 | UX 7 · Texto por `SuperTypography` | prohíbe `<p>`, `<span>`, `<label>`, `<h1..h6>`… fuera de los `Super*` |
 | 6 · Viñetas con `SuperBulletList` | prohíbe `<li>` fuera de los `Super*` |
